@@ -1,16 +1,32 @@
-# React + Vite
+# NovaNews — AI Powered News Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+NovaNews is a React-based web application that fetches real-time news and provides AI-like summaries for each article.
 
-Currently, two official plugins are available:
+## Features
+- Fetch latest news using NewsAPI
+- Display news in card format
+- AI-style summary for each article
+- Responsive UI
+- Handles missing data (images, descriptions)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- React (Vite)
+- JavaScript
+- NewsAPI
 
-## React Compiler
+## How it works
+1. User clicks "Load News"
+2. News is fetched from NewsAPI
+3. Articles are displayed as cards
+4. User can generate summaries for each article
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Challenges Faced
+- Handling missing API data
+- Managing state efficiently
+- Debugging UI rendering issues
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Future Improvements
+- Real AI integration using backend (Gemini/OpenAI)
+- Save/bookmark articles
+- Category-based filtering
