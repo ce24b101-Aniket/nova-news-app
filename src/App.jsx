@@ -28,11 +28,35 @@ function App() {
           onClick={async () => {
             setShowNews(!showNews)
 
-            const response = await fetch(
-              "https://newsapi.org/v2/top-headlines?country=us&apiKey=965e614fdb5e4619b4df9fa7d9f956c4"
-            )
-            const data = await response.json()
-            setNews(data.articles)
+          try {
+  const response = await fetch(
+    "https://newsapi.org/v2/top-headlines?country=us&apiKey=965e614fdb5e4619b4df9fa7d9f956c4"
+  )
+  const data = await response.json()
+
+  if (data.articles) {
+    setNews(data.articles)
+  } else {
+    throw new Error("No data")
+  }
+} catch (error) {
+  console.log("API failed, using fallback data")
+
+  setNews([
+    {
+      title: "AI is transforming the world",
+      description: "Artificial Intelligence is rapidly evolving...",
+      url: "#",
+      urlToImage: "https://via.placeholder.com/300"
+    },
+    {
+      title: "SpaceX launches new rocket",
+      description: "Elon Musk's company reaches new milestone...",
+      url: "#",
+      urlToImage: "https://via.placeholder.com/300"
+    }
+  ])
+}
           }}
         >
           {showNews ? "Hide News" : "Load News"}
