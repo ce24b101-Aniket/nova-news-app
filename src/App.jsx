@@ -80,11 +80,11 @@ function App() {
             {news.map((item, index) => (
               <div key={index} className="news-card">
                 {item.urlToImage && (
-           <img
+<img
   src={
     item.urlToImage
       ? item.urlToImage
-      : "https://picsum.photos/300/200"
+      : "https://via.placeholder.com/300x200?text=News"
   }
   alt="news"
   style={{ width: "100%", borderRadius: "10px" }}
