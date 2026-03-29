@@ -24,58 +24,71 @@ function App() {
         </div>
 
         <button
-          className="counter"
-          onClick={async () => {
-            setShowNews(!showNews)
+  className="counter"
+  onClick={async () => {
+    setShowNews(!showNews)
 
-          try {
-  const response = await fetch(
-    "https://newsapi.org/v2/top-headlines?country=us&apiKey=965e614fdb5e4619b4df9fa7d9f956c4"
-  )
-  const data = await response.json()
+    try {
+      const response = await fetch(
+        "https://newsapi.org/v2/top-headlines?country=us&apiKey=965e614fdb5e4619b4df9fa7d9f956c4"
+      )
 
-  if (data.articles) {
-    setNews(data.articles)
-  } else {
-    throw new Error("No data")
-  }
-} catch (error) {
-  console.log("API failed, using fallback data")
+      const data = await response.json()
 
-  setNews([
-    {
-      title: "AI is transforming the world",
-      description: "Artificial Intelligence is rapidly evolving...",
-      url: "#",
-      urlToImage: "https://via.placeholder.com/300"
-    },
-    {
-      title: "SpaceX launches new rocket",
-      description: "Elon Musk's company reaches new milestone...",
-      url: "#",
-      urlToImage: "https://via.placeholder.com/300"
+      if (!data.articles || data.articles.length === 0) {
+        throw new Error("No data")
+      }
+
+      setNews(data.articles)
+    } catch (error) {
+      console.log("Using fallback data")
+
+      setNews([
+        {
+          title: "AI is transforming the world",
+          description: "Artificial Intelligence is rapidly evolving across industries.",
+          url: "#",
+          urlToImage: "https://picsum.photos/300/200?1"
+        },
+        {
+          title: "SpaceX launches new rocket",
+          description: "SpaceX successfully launched another mission into orbit.",
+          url: "#",
+          urlToImage: "https://picsum.photos/300/200?2"
+        },
+        {
+          title: "Climate change updates",
+          description: "Scientists warn about increasing global temperatures.",
+          url: "#",
+          urlToImage: "https://picsum.photos/300/200?3"
+        },
+        {
+          title: "Tech industry growth",
+          description: "Startups and innovation are growing rapidly worldwide.",
+          url: "#",
+          urlToImage: "https://picsum.photos/300/200?4"
+        }
+      ])
     }
-  ])
-}
-          }}
-        >
-          {showNews ? "Hide News" : "Load News"}
-        </button>
+  }}
+>
+  {showNews ? "Hide News" : "Load News"}
+</button>
 
         {showNews && (
           <div className="news-container">
             {news.map((item, index) => (
               <div key={index} className="news-card">
                 {item.urlToImage && (
-               <img
-              src={
-              item.urlToImage
-              ? item.urlToImage
-              : "https://via.placeholder.com/300x200?text=No+Image"
-              }
-              alt="news"
-              style={{ width: "100%", borderRadius: "10px" }}
-              />
+           <img
+  src={
+    item.urlToImage
+      ? item.urlToImage
+      : "https://picsum.photos/300/200"
+  }
+  alt="news"
+  style={{ width: "100%", borderRadius: "10px" }}
+/>
           )}
                 <h3>{item.title}</h3>
                 <p>{item.description || "No description available"}</p>
